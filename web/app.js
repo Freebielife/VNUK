@@ -857,6 +857,8 @@ function ranks(){
    }
    return entry;
  }));
+ if(!isHolder&&!isService&&snapshot.offlinePreview&&!snapshot.compactView&&source?.since>source.asOf-sellerDays*day)
+   $("rank").prepend(el("p",t("partial")+" · "+t("since")+" "+stamp(source.since),"empty"));
  const more=$("holdersMore");
  more.hidden=!isHolder||data.length<=10;
  more.setAttribute("aria-expanded",String(holdersExpanded));
@@ -1113,6 +1115,7 @@ function renderSyncStatus(){
  if(failed) detail+=' · '+(ru?'Показана сохранённая копия. Повторим проверку автоматически.':'Showing the saved copy. We will retry automatically.');
  if(syncState.checkedAt&&!loading&&!failed) detail+=' · '+(ru?'Проверено в ':'Checked at ')+new Date(syncState.checkedAt).toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit'});
  if(!REMOTE_UPDATES_ENABLED){detail=ru?'Сохранённый снимок. Онлайн-обновление ещё не подключено.':'Saved snapshot. Online updates are not connected yet.';}
+ if(snapshot.offlinePreview) detail+=' · '+(ru?'Автономная копия: история и метки ограничены до загрузки полной версии.':'Offline copy: history and wallet labels are limited until the full snapshot loads.');
  $('syncDetail').textContent=detail;
  $('syncStatus').title=asOf?stamp(asOf):'';
  $('refreshData').textContent=loading?(ru?'Загрузка…':'Loading…'):(ru?'Обновить':'Refresh');
